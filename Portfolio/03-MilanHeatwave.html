@@ -11,7 +11,7 @@ title: "Data | Portfolio"
     </p>
 
     <p><b>
-    See <a href="https://heatwaves.streamlit.app/" target="_blank">heatwaves.streamlit.app</a> for an interactive version of the graphs showed in this article. It allows you to search for any city, set up the reference period, and more.
+    See <a href="https://heatwaves.streamlit.app/" target="_blank">heatwaves.streamlit.app</a> for an interactive version of the graphs shown in this article. It allows you to search for any city, set up the reference period, and more.
     </b></p>
 
     <hr>
@@ -36,7 +36,7 @@ title: "Data | Portfolio"
     </p>
 
         <figure>
-            <img src="03-Plots/Milan-heatwavenum-5.png", alt="Bar graph showing the number of heatwave days per year in Milan from 1941 to 2026.", class="blog-photo-landscape">
+            <img src="03-Plots/Milan-heatwavenum-5.png" alt="Bar graph showing the number of heatwave days per year in Milan from 1941 to 2026." class="blog-photo-landscape">
             <figcaption><b>Fig. 1:</b> Number of days that classify as a heatwave using the "5°C above average" definition.</figcaption>
         </figure>
 
@@ -50,7 +50,7 @@ title: "Data | Portfolio"
     </p>
 
         <figure>
-            <img src="03-Plots/Milan-heatwavetemp-5.png", alt="Line graph showing temperatures in Milan during heatwaves for the years 2022–2026.", class="blog-photo-landscape">
+            <img src="03-Plots/Milan-heatwavetemp-5.png" alt="Line graph showing temperatures in Milan during heatwaves for the years 2022–2026." class="blog-photo-landscape">
             <figcaption><b>Fig. 2:</b> Temperatures during heatwaves using the "5°C above average" definition.</figcaption>
         </figure>
     
@@ -61,19 +61,19 @@ title: "Data | Portfolio"
 
     <h3>Heatwaves in Edmonton</h3>
     <p>
-        The idea behind choosing this particular definition of a heatwave was that it seems to be general and can be applied to any part of the world. Let's test it and plot the same graphs for Edmonton. (If you wonder why Edmonton: out of all the places I have lived, Edmonton has climate that differs from the Milanese one the most.)
+        The idea behind choosing this particular definition of a heatwave was that it seems to be general and can be applied to any part of the world. Let's test it and plot the same graphs for Edmonton. (If you wonder why Edmonton: out of all the places I have lived, Edmonton has a climate that differs from the Milanese one the most.)
     </p>
 
         <figure>
-            <img src="03-Plots/Edmonton-heatwavenum-5.png", alt="Bar graph showing the number of heatwave days per year in Edmonton from 1941 to 2026.", class="blog-photo-landscape">
+            <img src="03-Plots/Edmonton-heatwavenum-5.png" alt="Bar graph showing the number of heatwave days per year in Edmonton from 1941 to 2026." class="blog-photo-landscape">
             <figcaption><b>Fig. 3:</b> Number of days that classify as a heatwave using the "5°C above average" definition.</figcaption>
         </figure>
     <br>
     <p>
-        Edmonton has more constant number of heatwave days per year than Milan. That should not be surprising: it is well-known that the global warming has stronger effects on temperatures in Europe than in continental Canada.
+        Edmonton has a more constant number of heatwave days per year than Milan. That should not be surprising: it is well-known that the global warming has stronger effects on temperatures in Europe than in continental Canada.
     </p>
         <figure>
-            <img src="03-Plots/Edmonton-heatwavetemp-5.png", alt="Line graph showing temperatures in Edmonton during heatwaves for the years 2022–2026.", class="blog-photo-landscape">
+            <img src="03-Plots/Edmonton-heatwavetemp-5.png" alt="Line graph showing temperatures in Edmonton during heatwaves for the years 2022–2026." class="blog-photo-landscape">
             <figcaption><b>Fig. 4:</b> Temperatures during heatwaves using the "5°C above average" definition.</figcaption>
         </figure>
     <br>
@@ -86,7 +86,7 @@ title: "Data | Portfolio"
         Can we improve the definition of a heatwave? As we noticed by applying our definition to Milan and Edmonton, it does not take into account how variable the temperature is (and always has been). Let's try to take that into account and exchange the 5°C for standard deviation. 
     </p>
         <figure>
-            <img src="03-Plots/Edmonton-heatwavetemp-std.png", alt="Line graph showing temperatures in Edmonton during heatwaves for the years 2022–2026.", class="blog-photo-landscape">
+            <img src="03-Plots/Edmonton-heatwavetemp-std.png" alt="Line graph showing temperatures in Edmonton during heatwaves for the years 2022–2026." class="blog-photo-landscape">
             <figcaption><b>Fig. 5:</b> Temperatures during heatwaves using the "std above average" definition.</figcaption>
         </figure>
     
@@ -100,26 +100,26 @@ title: "Data | Portfolio"
     </p>
 
         <figure>
-            <img src="03-Plots/Milan-heatwavetemp-std.png", alt="Line graph showing temperatures in Milan during heatwaves for the years 2022–2026.", class="blog-photo-landscape">
+            <img src="03-Plots/Milan-heatwavetemp-std.png" alt="Line graph showing temperatures in Milan during heatwaves for the years 2022–2026." class="blog-photo-landscape">
             <figcaption><b>Fig. 6:</b> Temperatures during heatwaves using the "std above average" definition.</figcaption>
         </figure>
     
     <br>
     <p>
-        Oppose to Edmonton, the standard deviation remains fairly constant over the year. And, more importantly, it is less than 5°C. Thus, while we decreased the number of heatwaves in Edmonton, we increased it in Milan. I don't know if I like that, Milan was hot enough with the first definition :)
+        As opposed to Edmonton, the standard deviation remains fairly constant over the year. And, more importantly, it is less than 5°C. Thus, while we decreased the number of heatwaves in Edmonton, we increased it in Milan. I don't know if I like that, Milan was hot enough with the first definition :)
     </p>
 
     <p>
-        I think it is fair to say that neither of the tested definitions works perfectly for any place of the world. Maybe there is a better one that I overlooked. Or maybe it is the best to use localized definitions like "five days of maximum temperatures above 30°C that don't decrease below 25°C".
+        I think it is fair to say that neither of the tested definitions works perfectly for any place of the world. Maybe there is a better one that I overlooked. Or maybe it is best to use localized definitions like "five days of maximum temperatures above 30°C that don't decrease below 25°C".
     </p>
 
-    <h3>How hot it is in Milan?</h3>
+    <h3>How hot is it in Milan?</h3>
     <p> 
         Let's forget about heatwaves and just look at the maximum daily temperatures in Milan in the last two years. For comparison, we plot the average of the maximum temperatures over the reference period 1961–1990 (the same as we used for the heatwaves).
     </p>
 
         <figure>
-            <img src="03-Plots/Milan-daily-max.png", alt="Line graph showing maximum temperatures in Milan in 2025 and 2026.", class="blog-photo-landscape">
+            <img src="03-Plots/Milan-daily-max.png" alt="Line graph showing maximum temperatures in Milan in 2025 and 2026." class="blog-photo-landscape">
             <figcaption><b>Fig. 7:</b> Maximum temperatures compared with the average maximum temperatures and standard deviation.</figcaption>
         </figure>
 
@@ -128,11 +128,11 @@ title: "Data | Portfolio"
     <h3>Spaghetti alla Milanese</h3>
 
     <p>
-        Another way how to compare current and past temperatures is to depict the measurements for all previous years, and then put the average of the reference period and the current year visibly on top. This is nicknamed the "Copernicus spaghetti graph". 
+        Another way to compare current and past temperatures is to depict the measurements for all previous years, and then put the average of the reference period and the current year visibly on top. This is nicknamed the "Copernicus spaghetti graph". 
     </p>
 
         <figure>
-            <img src="03-Plots/Milan-spaghetti.png", alt="Line graph showing maximum temperatures in Milan for the years 1941-2026", class="blog-photo-landscape">
+            <img src="03-Plots/Milan-spaghetti.png" alt="Line graph showing maximum temperatures in Milan for the years 1941-2026" class="blog-photo-landscape">
             <figcaption><b>Fig. 8:</b> Maximum daily temperatures in Milan.</figcaption>
         </figure>
 
@@ -148,7 +148,7 @@ title: "Data | Portfolio"
     </p>
 
         <figure>
-            <img src="03-Plots/Milan-stripes.png", alt="Warming stripes for Milan", class="blog-photo-landscape">
+            <img src="03-Plots/Milan-stripes.png" alt="Warming stripes for Milan" class="blog-photo-landscape">
             <figcaption><b>Fig. 9:</b> Warming stripes for Milan.</figcaption>
         </figure>
 

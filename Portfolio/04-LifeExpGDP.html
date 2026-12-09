@@ -22,13 +22,13 @@ title: "Data | Portfolio"
     <h3>The dataset and its limitations</h3>
 
         <p>
-            I downloaded the dataset  from <a href="https://ourworldindata.org/grapher/life-expectancy-vs-gdp-per-capita?time=2022&overlay=download-data" target="_blank">ourworldindata.org</a>. The countries in the dataset are divided into "world regions". As we will use this division to organize the data, let us start by depicting the regions on the map.
+            I downloaded the dataset from <a href="https://ourworldindata.org/grapher/life-expectancy-vs-gdp-per-capita?time=2022&overlay=download-data" target="_blank">ourworldindata.org</a>. The countries in the dataset are divided into "world regions". As we will use this division to organize the data, let us start by depicting the regions on the map.
         </p>
 
         <iframe src="04-Plots/map.html" width="735" height="370"></iframe>
 
         <p>
-            The dataset ends in year 2023, but goes very far back into the history. Let us look at the number of datapoints per world region, starting from the year 1200.
+            The dataset ends in the year 2023, but goes very far back into the history. Let us look at the number of datapoints per world region, starting from the year 1200.
         </p>
 
         <iframe src="04-Plots/scatter_data.html" width="735" height="370"></iframe>
@@ -38,7 +38,7 @@ title: "Data | Portfolio"
         </p>
 
         <p>
-            Note the big jump in the amount of data available between 1949 and 1950, after which the number of datapoints stabilizes. We can also see that there is a drop in year 2023, probably caused by not all the data being available at the time of the collection. Therefore, some of the analysis is only done for the time period 1950–2022. For the plots that depict the situation for a longer period, keep in mind that the data are less reliable prior to 1950.
+            Note the big jump in the amount of data available between 1949 and 1950, after which the number of datapoints stabilizes. We can also see that there is a drop in the year 2023, probably caused by not all the data being available at the time of the collection. Therefore, some of the analysis is only done for the time period 1950–2022. For the plots that depict the situation for a longer period, keep in mind that the data are less reliable prior to 1950.
         </p>
 
         <br>
@@ -66,8 +66,8 @@ title: "Data | Portfolio"
         <br>
 
         <p>
-            Finally, we need to deal with countries that significantly changed their borders. Since there were many countries like that since 1848, I will only focus on the major ones: USSR, India, Yugoslavia, Germany, and Czechoslovakia (I am Czech, so I had to include the last one). This is important, since the dataset contains data both for the USSR and Russia for most years; thus, when we aggregate the data, we would be counting Russia twice.
-            <ul class="list">
+            Finally, we need to deal with countries that significantly changed their borders. Since there were many countries like that since 1848, I will only focus on the major ones: USSR, India, Yugoslavia, Germany, and Czechoslovakia (I am Czech, so I had to include the last one). This is important, since the dataset contains data both for the USSR and Russia for most years; thus, when we aggregate the data, we would be counting Russia twice.</p>
+<ul class="list">
                 <li>
                     <b>USSR:</b> We consider the USSR as one country for the time period 1922–1991, and as 15 separate countries otherwise.
                 </li>
@@ -81,7 +81,6 @@ title: "Data | Portfolio"
                     <b>Czechoslovakia:</b> Treated as one country until 1992, and as two separate countries (Czechia and Slovakia) since 1993.
                 </li>
             </ul>
-        </p>
 
 
 
@@ -129,7 +128,7 @@ title: "Data | Portfolio"
         <iframe src="04-Plots/lines_life.html" width="735" height="420"></iframe>
 
         <p>
-            You may notice the big improvement of the life expectancy in Europe between 1991 and 1993. It is caused by the collapse of the Soviet Union (USSR); the Soviet Union as a whole is considered as part of Europe in the dataset, while some of the successor states belong to Asia. Hence, Europe "lost" a significant amount of inhabitants with lower life expectancy. In particular, in 1992, the (weighted average) life expectancy in the European part of the former USSR was 68.2 years, while in the Asian part it was only 64.2 years. However, the main reason is the low life expectancy in the USSR in the dataset: it is constant 36.4 years for the entire existence of the USSR (i.e., the original dataset contained the life expectancy for the USSR only for the year 1922, so we filled-in the same number until the year 1991). Of course, this value is not representative at all.
+            You may notice the big improvement of the life expectancy in Europe between 1991 and 1993. It is caused by the collapse of the Soviet Union (USSR); the Soviet Union as a whole is considered as part of Europe in the dataset, while some of the successor states belong to Asia. Hence, Europe "lost" a significant amount of inhabitants with lower life expectancy. In particular, in 1992, the (weighted average) life expectancy in the European part of the former USSR was 68.2 years, while in the Asian part it was only 64.2 years. However, the main reason is the low life expectancy in the USSR in the dataset: it is constant 36.4 years for the entire existence of the USSR (i.e., the original dataset contained the life expectancy for the USSR only for the year 1922, so we filled in the same number until the year 1991). Of course, this value is not representative at all.
         </p>
 
         <p>
@@ -152,7 +151,7 @@ title: "Data | Portfolio"
         <iframe src="04-Plots/bars_pop.html" width="735" height="520"></iframe>
 
         <p>
-            Growing up in central Europe, I heard a lot the narrative that the population of Africa is growing quickly. This chart shows that while there is some truth behind it (Africa's population surpassed Europe's in 1995), it is not the whole story. Not many people realize that more than half of the world population lives in Asia — which, as we have seen, contains both one of the richest and one of the poorest countries in the world.
+            Growing up in central Europe, I often heard the narrative that the population of Africa is growing quickly. This chart shows that while there is some truth behind it (Africa's population surpassed Europe's in 1995), it is not the whole story. Not many people realize that more than half of the world population lives in Asia — which, as we have seen, contains both one of the richest and one of the poorest countries in the world.
         </p>
 
 
