@@ -63,7 +63,7 @@ TOC_FIXES = {
     '#sex':                                   '#Sex',
     '#smoking':                               '#Smoking',
     '#bmi':                                   '#BMI',
-    '#number-of-children':                    '#Number-of-kids',
+    '#number-of-kids':                        '#Number-of-kids',
     '#correlations':                          '#Correlations',
     '#conclusion':                            '#Conclusion',
 }
