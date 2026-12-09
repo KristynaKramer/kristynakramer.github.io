@@ -1,0 +1,14 @@
+# Languages offered by the language selector (shown in this order).
+# English lives at the site root; every other language lives in a folder named after its code (e.g. /de/cv-home.html).
+- code: en
+  name: English
+  flag: /assets/flags/en.svg
+- code: de
+  name: Deutsch
+  flag: /assets/flags/de.svg
+- code: it
+  name: Italiano
+  flag: /assets/flags/it.svg
+- code: cs
+  name: Čeština
+  flag: /assets/flags/cs.svg

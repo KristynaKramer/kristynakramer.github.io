@@ -1,0 +1,5 @@
+# Pages (file names without .html) that exist in each language.
+# Navigation links point to the translated page when it is listed here, otherwise to the English page.
+de: [index, cv-home, data-home, data-portfolio, data-certificates, math-home, math-research, math-teaching, blog-home]
+it: [index, cv-home, data-home, data-portfolio, data-certificates, math-home, math-research, math-teaching, blog-home]
+cs: [index, cv-home, data-home, data-portfolio, data-certificates, math-home, math-research, math-teaching, blog-home]

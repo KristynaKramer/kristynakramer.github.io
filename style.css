@@ -5,7 +5,6 @@
     --beige: #fbd990;
     --white: #ffffff;
     --black: #000000;
-    /*--beige: #EBDDBE;*/
 }
 
 * {
@@ -17,7 +16,6 @@
 body {
     font-family: "Calibri", "Carlito", sans-serif;
     font-size: 1.125rem;
-    /*font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;*/
     background-color: var(--white);
     color: var(--black);
     display: flex;
@@ -43,8 +41,15 @@ body {
         nav.desktop-nav h1 {
             color: var(--white);
             font-size: 1.725rem;
-            margin-bottom: 2rem;
+            margin-bottom: 1rem;
             padding-bottom: 1rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        /* Language selector (desktop): sits between the name and the menu, each followed by a bar */
+        nav.desktop-nav .lang-switcher-desktop {
+            padding-bottom: 1rem;
+            margin-bottom: 2rem;
             border-bottom: 1px solid rgba(255, 255, 255, 0.2);
         }
 
@@ -361,6 +366,11 @@ section {
     margin-left: 40px;
   }
 
+  /* Space after a list (replaces the empty paragraph browsers used to create after a list inside <p>) */
+  ul.list {
+    margin-bottom: 1rem;
+  }
+
   .blog-list li{
     margin-bottom: 10px;
     padding-left: 5px;   /* Indents the content including bullets/numbers */
@@ -381,7 +391,7 @@ section {
     .lecture-list li {
         list-style-type: none;
         padding-left: 0px;
-        margin-left: 25px;
+        margin-left: 0;
     }
     .lecture-list li:last-child {
     margin-bottom: 15px;
@@ -399,16 +409,6 @@ section {
         }
     }
 
-    .project-content {
-    max-width: min(60ch, 600px);
-    }
-
-    @media (max-width: 768px) {
-        .article-content {
-        max-width: 100%;
-        padding: 0 1rem;
-        }
-    }
 /* Two columns */
     .two-columns {
     display: grid;
@@ -514,3 +514,91 @@ section {
     
 
 
+
+
+/* --- LANGUAGE SELECTOR --- */
+.lang-flag {
+    width: 24px;
+    height: 16px;
+    object-fit: cover;
+    border-radius: 2px;
+    box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.25);
+    flex-shrink: 0;
+}
+
+.lang-dropdown {
+    position: relative;
+}
+
+.lang-dropdown summary {
+    list-style: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.5rem 1rem;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    border-radius: 4px;
+    color: var(--white);
+    font-weight: 600;
+    user-select: none;
+    transition: background-color 0.3s;
+}
+.lang-dropdown summary::-webkit-details-marker { display: none; }
+.lang-dropdown summary:hover,
+.lang-dropdown[open] summary { background-color: rgba(255, 255, 255, 0.1); }
+.lang-dropdown .lang-current { flex: 1; }
+.lang-dropdown .lang-caret { font-size: 0.8em; }
+
+.lang-dropdown .lang-menu {
+    list-style: none;
+    position: absolute;
+    top: calc(100% + 4px);
+    left: 0;
+    right: 0;
+    z-index: 200;
+    background-color: #3b0000;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    border-radius: 4px;
+    padding: 0.25rem;
+}
+nav.desktop-nav .lang-dropdown .lang-menu li { margin-bottom: 0; }
+nav.desktop-nav .lang-dropdown .lang-menu a {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.5rem 0.75rem;
+    font-weight: 600;
+}
+.lang-dropdown .lang-menu a.active,
+nav.desktop-nav .lang-dropdown .lang-menu a.active { color: var(--beige); }
+
+/* Mobile: plain list at the top of the overlay, separated by a bar */
+.mobile-lang-switcher {
+    width: 100%;
+    padding: 0 20px 12px 20px;
+    margin-bottom: 8px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+}
+.mobile-lang-list { list-style: none; }
+.mobile-lang-list a {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    color: var(--white);
+    text-decoration: none;
+    font-weight: 600;
+    padding: 8px 10px;
+    border-radius: 4px;
+    transition: background-color 0.3s;
+}
+.mobile-lang-list a:hover { background-color: rgba(255, 255, 255, 0.1); color: var(--white); }
+.mobile-lang-list a.active { color: var(--beige); }
+
+/* Flags next to language abbreviations in the blog list */
+.spaced-list .lang-flag {
+    width: 18px;
+    height: 12px;
+    vertical-align: middle;
+    margin-bottom: 2px;
+}

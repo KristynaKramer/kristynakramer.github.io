@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="{{ page.lang | default: 'en' }}">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -16,6 +16,10 @@
    <!-- 1. Hidden Checkbox for Toggle Logic -->
     <input type="checkbox" id="mobile-menu-toggle">
 
+    {% include page-key.html %}
+    {% assign nav_lang = page.lang | default: 'en' %}
+    {% assign nav = site.data.nav[nav_lang] %}
+
     <!-- 2. Your Existing Desktop Navigation -->
     {% assign in_cv = false %}
     {% if page.url contains '/cv-' %}{% assign in_cv = true %}{% endif %}
@@ -30,30 +34,33 @@
     {% if page.url contains '/Blog/' or page.url contains '/blog-' %}{% assign in_blog = true %}{% endif %}
 
     <nav class="desktop-nav">
-        <h1><a href="{{ site.baseurl }}/index.html">Kristýna Kramer</a></h1>
+        <h1><a href="{% include page-url.html p="index" %}" data-page="index">Kristýna Kramer</a></h1>
+        <div class="lang-switcher-desktop">
+            {% include language-switcher.html variant="dropdown" %}
+        </div>
         <ul>
-            <li class="section-title"><a href="{{ site.baseurl }}/cv-home.html" class="{% if in_cv %}active-section{% endif %}">CV</a></li>
+            <li class="section-title"><a href="{% include page-url.html p="cv-home" %}" data-page="cv-home" data-nav="cv" class="{% if in_cv %}active-section{% endif %}">{{ nav.cv }}</a></li>
             {% if in_cv %}
-                <li class="subsection"><a href="{{ site.baseurl }}/cv-home.html" class="{% if page.url contains '/cv-home' %}active{% endif %}">Home</a></li>
+                <li class="subsection"><a href="{% include page-url.html p="cv-home" %}" data-page="cv-home" data-nav="home" class="{% if page.url contains '/cv-home' %}active{% endif %}">{{ nav.home }}</a></li>
             {% endif %}
 
-            <li class="section-title"><a href="{{ site.baseurl }}/data-home.html" class="{% if in_data %}active-section{% endif %}">DATA</a></li>
+            <li class="section-title"><a href="{% include page-url.html p="data-home" %}" data-page="data-home" data-nav="data" class="{% if in_data %}active-section{% endif %}">{{ nav.data }}</a></li>
             {% if in_data %}
-                <li class="subsection"><a href="{{ site.baseurl }}/data-home.html" class="{% if page.url contains '/data-home' %}active{% endif %}">Home</a></li>
-                <li class="subsection"><a href="{{ site.baseurl }}/data-portfolio.html" class="{% if page.url contains '/Portfolio/' or page.url contains '/data-portfolio' %}active{% endif %}">Portfolio</a></li>
-                <li class="subsection"><a href="{{ site.baseurl }}/data-certificates.html" class="{% if page.url contains '/data-certificates' %}active{% endif %}">Certificates</a></li>
+                <li class="subsection"><a href="{% include page-url.html p="data-home" %}" data-page="data-home" data-nav="home" class="{% if page.url contains '/data-home' %}active{% endif %}">{{ nav.home }}</a></li>
+                <li class="subsection"><a href="{% include page-url.html p="data-portfolio" %}" data-page="data-portfolio" data-nav="portfolio" class="{% if page.url contains '/Portfolio/' or page.url contains '/data-portfolio' %}active{% endif %}">{{ nav.portfolio }}</a></li>
+                <li class="subsection"><a href="{% include page-url.html p="data-certificates" %}" data-page="data-certificates" data-nav="certificates" class="{% if page.url contains '/data-certificates' %}active{% endif %}">{{ nav.certificates }}</a></li>
             {% endif %}
 
-            <li class="section-title"><a href="{{ site.baseurl }}/math-home.html" class="{% if in_math %}active-section{% endif %}">MATH</a></li>
+            <li class="section-title"><a href="{% include page-url.html p="math-home" %}" data-page="math-home" data-nav="math" class="{% if in_math %}active-section{% endif %}">{{ nav.math }}</a></li>
             {% if in_math %}
-                <li class="subsection"><a href="{{ site.baseurl }}/math-home.html" class="{% if page.url contains '/math-home' %}active{% endif %}">Home</a></li>
-                <li class="subsection"><a href="{{ site.baseurl }}/math-research.html" class="{% if page.url contains '/math-research' %}active{% endif %}">Research</a></li>
-                <li class="subsection"><a href="{{ site.baseurl }}/math-teaching.html" class="{% if page.url contains '/math-teaching' %}active{% endif %}">Teaching</a></li>
+                <li class="subsection"><a href="{% include page-url.html p="math-home" %}" data-page="math-home" data-nav="home" class="{% if page.url contains '/math-home' %}active{% endif %}">{{ nav.home }}</a></li>
+                <li class="subsection"><a href="{% include page-url.html p="math-research" %}" data-page="math-research" data-nav="research" class="{% if page.url contains '/math-research' %}active{% endif %}">{{ nav.research }}</a></li>
+                <li class="subsection"><a href="{% include page-url.html p="math-teaching" %}" data-page="math-teaching" data-nav="teaching" class="{% if page.url contains '/math-teaching' %}active{% endif %}">{{ nav.teaching }}</a></li>
             {% endif %}
 
-            <li class="section-title"><a href="{{ site.baseurl }}/blog-home.html" class="{% if in_blog %}active-section{% endif %}">BLOG</a></li>
+            <li class="section-title"><a href="{% include page-url.html p="blog-home" %}" data-page="blog-home" data-nav="blog" class="{% if in_blog %}active-section{% endif %}">{{ nav.blog }}</a></li>
             {% if in_blog %}
-                <li class="subsection"><a href="{{ site.baseurl }}/blog-home.html" class="{% if page.url contains '/blog-home' %}active{% endif %}">Home</a></li>
+                <li class="subsection"><a href="{% include page-url.html p="blog-home" %}" data-page="blog-home" data-nav="home" class="{% if page.url contains '/blog-home' %}active{% endif %}">{{ nav.home }}</a></li>
             {% endif %}
         </ul>
     </nav>
@@ -72,33 +79,50 @@
     <!-- 5. Mobile Full Screen Menu Overlay -->
     <nav class="mobile-nav-overlay">
         <label for="mobile-menu-toggle" class="close-label">&times;</label>
+
+        <div class="mobile-lang-switcher">
+            {% include language-switcher.html variant="list" %}
+        </div>
         
         <ul class="mobile-nav-links">
-            <li class="section-title"><a href="{{ site.baseurl }}/cv-home.html" class="{% if page.url contains '/cv-' %}active-section{% endif %}">CV</a></li>
+            <li class="section-title"><a href="{% include page-url.html p="cv-home" %}" data-page="cv-home" data-nav="cv" class="{% if page.url contains '/cv-' %}active-section{% endif %}">{{ nav.cv }}</a></li>
             
-                <li class="subsection"><a href="{{ site.baseurl }}/cv-home.html" class="{% if page.url contains '/cv-home' %}active{% endif %}">Home</a></li>
+                <li class="subsection"><a href="{% include page-url.html p="cv-home" %}" data-page="cv-home" data-nav="home" class="{% if page.url contains '/cv-home' %}active{% endif %}">{{ nav.home }}</a></li>
 
-            <li class="section-title"><a href="{{ site.baseurl }}/data-home.html" class="{% if page.url contains '/data-' %}active-section{% endif %}">DATA</a></li>
+            <li class="section-title"><a href="{% include page-url.html p="data-home" %}" data-page="data-home" data-nav="data" class="{% if in_data %}active-section{% endif %}">{{ nav.data }}</a></li>
             
-                <li class="subsection"><a href="{{ site.baseurl }}/data-home.html" class="{% if page.url contains '/data-home' %}active{% endif %}">Home</a></li>
+                <li class="subsection"><a href="{% include page-url.html p="data-home" %}" data-page="data-home" data-nav="home" class="{% if page.url contains '/data-home' %}active{% endif %}">{{ nav.home }}</a></li>
             
-                <li class="subsection"><a href="{{ site.baseurl }}/data-portfolio.html" class="{% if page.url contains '/data-portfolio' %}active{% endif %}">Portfolio</a></li>
+                <li class="subsection"><a href="{% include page-url.html p="data-portfolio" %}" data-page="data-portfolio" data-nav="portfolio" class="{% if page.url contains '/Portfolio/' or page.url contains '/data-portfolio' %}active{% endif %}">{{ nav.portfolio }}</a></li>
             
-                <li class="subsection"><a href="{{ site.baseurl }}/data-certificates.html" class="{% if page.url contains '/data-certificates' %}active{% endif %}">Certificates</a></li>
+                <li class="subsection"><a href="{% include page-url.html p="data-certificates" %}" data-page="data-certificates" data-nav="certificates" class="{% if page.url contains '/data-certificates' %}active{% endif %}">{{ nav.certificates }}</a></li>
             
-            <li class="section-title"><a href="{{ site.baseurl }}/math-home.html" class="{% if page.url contains '/math-' %}active-section{% endif %}">MATH</a></li>
+            <li class="section-title"><a href="{% include page-url.html p="math-home" %}" data-page="math-home" data-nav="math" class="{% if page.url contains '/math-' %}active-section{% endif %}">{{ nav.math }}</a></li>
             
-                <li class="subsection"><a href="{{ site.baseurl }}/math-home.html" class="{% if page.url contains '/math-home' %}active{% endif %}">Home</a></li>
+                <li class="subsection"><a href="{% include page-url.html p="math-home" %}" data-page="math-home" data-nav="home" class="{% if page.url contains '/math-home' %}active{% endif %}">{{ nav.home }}</a></li>
             
-                <li class="subsection"><a href="{{ site.baseurl }}/math-research.html" class="{% if page.url contains '/math-research' %}active{% endif %}">Research</a></li>
+                <li class="subsection"><a href="{% include page-url.html p="math-research" %}" data-page="math-research" data-nav="research" class="{% if page.url contains '/math-research' %}active{% endif %}">{{ nav.research }}</a></li>
             
-                <li class="subsection"><a href="{{ site.baseurl }}/math-teaching.html" class="{% if page.url contains '/math-teaching' %}active{% endif %}">Teaching</a></li>
+                <li class="subsection"><a href="{% include page-url.html p="math-teaching" %}" data-page="math-teaching" data-nav="teaching" class="{% if page.url contains '/math-teaching' %}active{% endif %}">{{ nav.teaching }}</a></li>
             
-            <li class="section-title"><a href="{{ site.baseurl }}/blog-home.html" class="{% if page.url contains '/Blog/' or page.url contains '/blog-' %}active-section{% endif %}">BLOG</a></li>
+            <li class="section-title"><a href="{% include page-url.html p="blog-home" %}" data-page="blog-home" data-nav="blog" class="{% if page.url contains '/Blog/' or page.url contains '/blog-' %}active-section{% endif %}">{{ nav.blog }}</a></li>
             
-                <li class="subsection"><a href="{{ site.baseurl }}/blog-home.html" class="{% if page.url contains '/blog-home' %}active{% endif %}">Home</a></li>
+                <li class="subsection"><a href="{% include page-url.html p="blog-home" %}" data-page="blog-home" data-nav="home" class="{% if page.url contains '/blog-home' %}active{% endif %}">{{ nav.home }}</a></li>
         </ul>
     </nav>
+
+    <script>
+    window.SITE_I18N = {
+        baseurl: {{ site.baseurl | jsonify }},
+        pageLang: {{ current_lang | jsonify }},
+        adaptive: {% if is_adaptive %}true{% else %}false{% endif %},
+        nav: {{ site.data.nav | jsonify }},
+        translated: {{ site.data.translated | jsonify }},
+        languages: {{ site.data.languages | jsonify }}
+    };
+    </script>
+    <script src="{{ 'assets/lang-switcher.js' | relative_url }}"></script>
+    <script src="{{ 'assets/lang-pref.js' | relative_url }}"></script>
 
     <!-- Visitors counter -->
     <script data-goatcounter="https://zemkkr.goatcounter.com/count"

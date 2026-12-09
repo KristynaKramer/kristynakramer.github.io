@@ -1,0 +1,7 @@
+{%- comment -%} Gives the URL of page "p" in the current language if it has been translated (see _data/translated.yml), otherwise the English URL. {%- endcomment -%}
+{%- assign pu_prefix = "" -%}
+{%- if page.lang and page.lang != "en" -%}
+  {%- assign pu_list = site.data.translated[page.lang] -%}
+  {%- if pu_list contains include.p -%}{%- capture pu_prefix -%}/{{ page.lang }}{%- endcapture -%}{%- endif -%}
+{%- endif -%}
+{{- site.baseurl }}{{ pu_prefix }}/{{ include.p }}.html

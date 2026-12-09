@@ -1,0 +1,18 @@
+{%- comment -%}
+  Sets: current_lang, page_path (URL without language folder), page_key (page name without .html),
+  has_translation (true if some language has this page) and is_adaptive (English-only page whose menu follows the visitor's remembered language).
+{%- endcomment -%}
+{%- assign current_lang = page.lang | default: "en" -%}
+{%- assign page_path = page.url -%}
+{%- if current_lang != "en" -%}
+  {%- capture lang_prefix %}/{{ current_lang }}/{% endcapture -%}
+  {%- assign page_path = page_path | replace_first: lang_prefix, "/" -%}
+{%- endif -%}
+{%- assign page_key = page_path | remove_first: "/" | remove_first: ".html" -%}
+{%- if page_key == "" -%}{%- assign page_key = "index" -%}{%- endif -%}
+{%- assign has_translation = false -%}
+{%- for t in site.data.translated -%}
+  {%- if t[1] contains page_key -%}{%- assign has_translation = true -%}{%- endif -%}
+{%- endfor -%}
+{%- assign is_adaptive = false -%}
+{%- if current_lang == "en" and has_translation == false -%}{%- assign is_adaptive = true -%}{%- endif -%}

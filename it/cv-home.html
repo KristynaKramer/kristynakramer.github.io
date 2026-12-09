@@ -1,0 +1,33 @@
+---
+layout: default
+lang: it
+title: "CV | Home"
+---
+
+<h1>Curriculum vitae</h1>
+
+<p>
+  Questa pagina offre una rappresentazione visiva del mio percorso di studio e di lavoro dall'inizio degli studi universitari nel 2012. <b>Cliccando su un riquadro si ottengono maggiori dettagli.</b>
+</p>
+<p>
+  Come si può notare, spesso svolgo più attività contemporaneamente, il che rende un po' complicato creare un CV lineare tradizionale. Se però preferisce un elenco puntato alla rappresentazione visiva, può consultare il mio <a href="{{ site.baseurl }}/Documents/CV-data-IT.pdf" target="_blank">CV professionale</a> (incentrato sul mio passaggio al ruolo di data analyst) o il mio <a href="{{ site.baseurl }}/Documents/CV-math.pdf" target="_blank">CV accademico</a> (incentrato sulla mia ricerca in matematica, in inglese).
+</p>
+
+<!-- Timeline CV: data from Documents/timeline-it.csv (columns: color,start,end,category,title,short description,longdescription); script and styles in assets/timeline.js and assets/timeline.css -->
+<link rel="stylesheet" href="{{ 'assets/timeline.css' | relative_url }}">
+
+<div id="tcv-wrap"><div id="tcv"></div></div>
+
+<script>
+window.TIMELINE = {
+  csv: "{{ site.baseurl }}/Documents/timeline-it.csv",
+  strings: {
+    education: "Formazione",
+    work: "Esperienza lavorativa",
+    present: "oggi",
+    close: "Chiudi",
+    error: "Impossibile caricare la timeline ({msg}). Usare un web server, non un file locale."
+  }
+};
+</script>
+<script src="{{ 'assets/timeline.js' | relative_url }}"></script>

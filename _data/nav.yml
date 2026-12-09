@@ -1,0 +1,5 @@
+# Navigation labels per language.
+en: {cv: CV, data: DATA, math: MATH, blog: BLOG, home: Home, portfolio: Portfolio, certificates: Certificates, research: Research, teaching: Teaching}
+de: {cv: CV, data: DATEN, math: MATHE, blog: BLOG, home: Startseite, portfolio: Portfolio, certificates: Zertifikate, research: Forschung, teaching: Lehre}
+it: {cv: CV, data: DATI, math: MATEMATICA, blog: BLOG, home: Home, portfolio: Portfolio, certificates: Certificati, research: Ricerca, teaching: Didattica}
+cs: {cv: CV, data: DATA, math: MATEMATIKA, blog: BLOG, home: Domů, portfolio: Portfolio, certificates: Certifikáty, research: Výzkum, teaching: Výuka}

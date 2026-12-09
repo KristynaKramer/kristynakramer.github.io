@@ -1,0 +1,33 @@
+---
+layout: default
+lang: cs
+title: "CV | Domů"
+---
+
+<h1>Životopis</h1>
+
+<p>
+  Na této stránce najdete vizuální znázornění mé studijní a pracovní cesty od začátku vysokoškolského studia v roce 2012. <b>Kliknutím na políčko zobrazíte více podrobností.</b>
+</p>
+<p>
+  Jak můžete vidět níže, často se věnuji více činnostem současně, což poněkud komplikuje vytvoření standardního lineárního životopisu. Pokud však dáváte přednost odrážkám před vizualizací, můžete se podívat na můj <a href="{{ site.baseurl }}/Documents/CV-data.pdf" target="_blank">profesní životopis</a> (zaměřený na datovou analýzu) nebo na můj <a href="{{ site.baseurl }}/Documents/CV-math.pdf" target="_blank">akademický životopis</a> (zaměřený na můj výzkum v matematice); oba tyto životopisy jsou v angličtině.
+</p>
+
+<!-- Timeline CV: data from Documents/timeline-cs.csv (columns: color,start,end,category,title,short description,longdescription); script and styles in assets/timeline.js and assets/timeline.css -->
+<link rel="stylesheet" href="{{ 'assets/timeline.css' | relative_url }}">
+
+<div id="tcv-wrap"><div id="tcv"></div></div>
+
+<script>
+window.TIMELINE = {
+  csv: "{{ site.baseurl }}/Documents/timeline-cs.csv",
+  strings: {
+    education: "Vzdělání",
+    work: "Pracovní zkušenosti",
+    present: "současnost",
+    close: "Zavřít",
+    error: "Časovou osu se nepodařilo načíst ({msg}). Použijte webový server, ne lokální soubor."
+  }
+};
+</script>
+<script src="{{ 'assets/timeline.js' | relative_url }}"></script>

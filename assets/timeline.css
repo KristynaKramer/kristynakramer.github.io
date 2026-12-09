@@ -1,0 +1,34 @@
+  #tcv {
+    /* Color names to use in the "color" column of the CSV */
+    --Burgundy: #550000;
+    --Orange: #8a3b00;
+    --Brown: #6b4a12;
+    --Teal: #0d3041;
+    --Indigo: #1d2c63;
+    --Green: #154029;
+
+    --gap: 34px;                                            /* space between the axis and the boxes */
+    --w: min(320px, calc((50% - var(--gap)) / 2 - 4px));    /* width of every box */
+    min-width: 640px; max-width: 1400px; margin: 0 auto; padding: 16px 12px;
+  }
+  #tcv-wrap { overflow-x: auto; contain: inline-size; }     /* scrolls sideways on narrow screens without widening <main> */
+  #tcv .heads { display: flex; gap: calc(var(--gap) * 2); margin-bottom: 40px; }
+  #tcv .heads h2 { flex: 1; text-align: center; }           /* layout only; typography comes from style.css */
+  #tcv .track { position: relative; }
+  #tcv .axis { position: absolute; left: 50%; top: 0; bottom: 0; width: 5px; background: #000; transform: translateX(-50%); }
+  #tcv .tick { position: absolute; left: 50%; width: 20px; height: 2px; background: #000; transform: translateX(-50%); }
+  #tcv .year { position: absolute; left: 50%; transform: translate(-50%, -50%); z-index: 1;
+               padding: 2px 8px; background: #fff; font-weight: 700; }
+  #tcv .year.present { transform: translate(-50%, -100%); margin-top: -4px; }
+  #tcv .item { position: absolute; padding: 3px 8px; border-radius: 4px; color: #fff; overflow: hidden; line-height: 1.2; }
+  #tcv .item b, #tcv .item span { display: block; }
+  #tcv .item.click { cursor: pointer; }
+  #tcv .item:focus-visible, #tcv .item.click:hover { outline: 2px solid #222; outline-offset: 1px; z-index: 2; }
+  #tcv .detail { position: absolute; z-index: 5; left: 50%; transform: translateX(-50%); width: min(380px, 92%);
+                 padding: 14px 16px; background: #fff; border: 3px solid; border-radius: 6px; box-shadow: 0 6px 24px rgba(0,0,0,.25); }
+  #tcv .detail h3 { margin: 0 24px 2px 0; }
+  #tcv .detail h3.short { font-weight: normal; }
+  #tcv .detail .when { margin-bottom: 8px; color: #666; }
+  #tcv .detail p { margin: 0; }
+  #tcv .detail p + p { margin-top: .75em; }
+  #tcv .detail .x { position: absolute; top: 6px; right: 8px; border: 0; background: none; font-size: 22px; line-height: 1; cursor: pointer; }

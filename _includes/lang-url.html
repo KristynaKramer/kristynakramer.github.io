@@ -1,0 +1,5 @@
+{%- comment -%} URL of the current page in language include.l (needs page-key.html to have run). Falls back to that language's home page. {%- endcomment -%}
+{%- if include.l == "en" -%}{{ site.baseurl }}{{ page_path }}
+{%- elsif site.data.translated[include.l] contains page_key -%}{{ site.baseurl }}/{{ include.l }}{{ page_path }}
+{%- else -%}{{ site.baseurl }}/{{ include.l }}/index.html
+{%- endif -%}

@@ -1,0 +1,62 @@
+---
+lang: it
+---
+
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> Kristýna Kramer </title>
+    <link rel="stylesheet" href="{{ 'assets/landing.css' | relative_url }}">
+
+     
+</head>
+<body>
+    <div class="lang-switcher-index">
+        {% include language-switcher.html variant="dropdown" %}
+    </div>
+
+    <div class="container">
+        <h1>Kristýna Kramer</h1>
+        
+        <img src="{{ site.baseurl }}/Photos/profile-photo.jpg" alt="Kristýna Kramer" class="photo">
+        
+        <p class="intro">
+            Ciao, mi chiamo Kristýna Kramer (nata Zemková). Sono un'ex <b>ricercatrice in matematica</b> e una <b>data analyst</b> junior con l'aspirazione di diventare data scientist. 
+            Cerco lavoro vicino a Milano (Italia) oppure da remoto. 
+            Parlo fluentemente inglese e tedesco; il mio italiano è a livello intermedio e sto lavorando per migliorarlo.
+        </p>
+        
+        <h2>Che cosa desidera vedere?</h2>
+        
+        <div class="buttons">
+            <a href="{% include page-url.html p="cv-home" %}" class="btn">CV</a>
+            <a href="{% include page-url.html p="data-home" %}" class="btn">DATI</a>
+            <a href="{% include page-url.html p="math-home" %}" class="btn">MATEMATICA</a>
+        </div>
+    </div>
+
+    
+    <footer>
+        {% assign months = "gennaio,febbraio,marzo,aprile,maggio,giugno,luglio,agosto,settembre,ottobre,novembre,dicembre" | split: "," %}
+        {% assign mi = site.time | date: "%-m" | minus: 1 %}
+        Ultimo aggiornamento: {{ site.time | date: "%-d" }} {{ months[mi] }} {{ site.time | date: "%Y" }}
+    </footer>
+    <script src="{{ 'assets/lang-switcher.js' | relative_url }}"></script>
+    <script>
+    window.SITE_I18N = {
+        baseurl: {{ site.baseurl | jsonify }},
+        pageLang: {{ current_lang | jsonify }},
+        adaptive: {% if is_adaptive %}true{% else %}false{% endif %},
+        nav: {{ site.data.nav | jsonify }},
+        translated: {{ site.data.translated | jsonify }},
+        languages: {{ site.data.languages | jsonify }}
+    };
+    </script>
+    <script src="{{ 'assets/lang-pref.js' | relative_url }}"></script>
+    <!-- Visitors counter -->
+    <script data-goatcounter="https://zemkkr.goatcounter.com/count"
+        async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>

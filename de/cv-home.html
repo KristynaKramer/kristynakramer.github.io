@@ -1,0 +1,33 @@
+---
+layout: default
+lang: de
+title: "CV | Startseite"
+---
+
+<h1>Lebenslauf</h1>
+
+<p>
+  Diese Seite ist eine visuelle Darstellung meines Bildungs- und Berufswegs seit Beginn meines Studiums im Jahr 2012. <b>Ein Klick auf ein Kästchen zeigt weitere Details.</b>
+</p>
+<p>
+  Sie werden bemerken, dass ich oft mehreren Tätigkeiten gleichzeitig nachgehe, was die Erstellung eines klassischen, linearen Lebenslaufs etwas schwierig macht. Wenn Sie jedoch Stichpunkte einer visuellen Darstellung vorziehen, können Sie meinen <a href="{{ site.baseurl }}/Documents/CV-data.pdf" target="_blank">beruflichen Lebenslauf</a> (mit Schwerpunkt auf meinem Wechsel zur Datenanalystin) oder meinen <a href="{{ site.baseurl }}/Documents/CV-math.pdf" target="_blank">akademischen Lebenslauf</a> (mit Schwerpunkt auf meiner mathematischen Forschung) ansehen; beide sind auf Englisch.
+</p>
+
+<!-- Timeline CV: data from Documents/timeline-de.csv (columns: color,start,end,category,title,short description,longdescription); script and styles in assets/timeline.js and assets/timeline.css -->
+<link rel="stylesheet" href="{{ 'assets/timeline.css' | relative_url }}">
+
+<div id="tcv-wrap"><div id="tcv"></div></div>
+
+<script>
+window.TIMELINE = {
+  csv: "{{ site.baseurl }}/Documents/timeline-de.csv",
+  strings: {
+    education: "Ausbildung",
+    work: "Berufserfahrung",
+    present: "heute",
+    close: "Schließen",
+    error: "Die Zeitleiste konnte nicht geladen werden ({msg}). Bitte einen Webserver verwenden, keine lokale Datei."
+  }
+};
+</script>
+<script src="{{ 'assets/timeline.js' | relative_url }}"></script>

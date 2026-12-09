@@ -1,0 +1,34 @@
+{%- comment -%}
+  Language selector. Usage:
+    {% include language-switcher.html variant="dropdown" %}   (drop-down menu)
+    {% include language-switcher.html variant="list" %}       (plain list)
+  English lives at the site root, other languages in /<code>/ folders.
+  If a page has no version in a language, that language's link goes to its home page.
+{%- endcomment -%}
+{%- include page-key.html -%}
+{%- for l in site.data.languages -%}
+  {%- if l.code == current_lang -%}{%- assign current = l -%}{%- endif -%}
+{%- endfor -%}
+
+{%- if include.variant == 'dropdown' -%}
+<details class="lang-dropdown">
+    <summary aria-label="Language">
+        <img class="lang-flag" src="{{ site.baseurl }}{{ current.flag }}" alt="" width="24" height="16">
+        <span class="lang-current">{{ current.name }}</span>
+        <span class="lang-caret" aria-hidden="true">&#9662;</span>
+    </summary>
+    <ul class="lang-menu">
+        {%- for l in site.data.languages %}
+        <li><a href="{% include lang-url.html l=l.code %}" hreflang="{{ l.code }}" lang="{{ l.code }}"{% if l.code == current_lang %} class="active" aria-current="true"{% endif %}>
+            <img class="lang-flag" src="{{ site.baseurl }}{{ l.flag }}" alt="" width="24" height="16"><span>{{ l.name }}</span></a></li>
+        {%- endfor %}
+    </ul>
+</details>
+{%- else -%}
+<ul class="mobile-lang-list">
+    {%- for l in site.data.languages %}
+    <li><a href="{% include lang-url.html l=l.code %}" hreflang="{{ l.code }}" lang="{{ l.code }}"{% if l.code == current_lang %} class="active" aria-current="true"{% endif %}>
+        <img class="lang-flag" src="{{ site.baseurl }}{{ l.flag }}" alt="" width="24" height="16"><span>{{ l.name }}</span></a></li>
+    {%- endfor %}
+</ul>
+{%- endif -%}

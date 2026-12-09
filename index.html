@@ -7,120 +7,15 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title> Kristýna Kramer </title>
-    <style>
-        :root {
-            --maroon: #550000;
-            --beige: #fcedd0;
-            --white: #ffffff;
-            --black: #000000;
-        }
-
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        body {
-            font-family: "Calibri", "Carlito", sans-serif;
-            font-size: 1.125rem;
-            background-color: var(--beige);
-            color: var(--black);
-            min-height: 100vh;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            padding: 2rem;
-        }
-
-        .container {
-            max-width: 600px;
-            text-align: center;
-            flex: 1;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-        }
-
-        h1 {
-            font-size: 3rem;
-            margin-bottom: 2rem;
-            color: var(--maroon);
-        }
-
-        .photo {
-            width: 200px;
-            height: 200px;
-            border-radius: 50%;
-            margin: 0 auto 2rem;
-            background-color: #ddd;
-            object-fit: cover;
-        }
-
-        .intro {
-            font-size: 1.1rem;
-            line-height: 1.6;
-            margin-bottom: 2rem;
-            color: var(--black);
-        }
-
-        h2 {
-            font-size: 1.5rem;
-            margin-bottom: 2rem;
-            color: var(--black);
-        }
-
-        .buttons {
-            display: flex;
-            gap: 1.5rem;
-            justify-content: center;
-            margin-bottom: 3rem;
-        }
-
-        .btn {
-            background-color: var(--maroon);
-            color: var(--white);
-            padding: 1.5rem 3rem;
-            font-size: 1.25rem;
-            font-weight: 600;
-            text-decoration: none;
-            border-radius: 8px;
-            transition: background-color 0.3s, transform 0.2s;
-            min-width: 150px;
-        }
-
-        .btn:hover {
-            background-color: #770000;
-            transform: translateY(-2px);
-        }
-
-        footer {
-            margin-top: auto;
-            padding: 1rem;
-            font-size: 0.85rem;
-            color: #666;
-        }
-
-        @media (max-width: 600px) {
-            h1 {
-                font-size: 2rem;
-            }
-
-            .buttons {
-                flex-direction: column;
-                gap: 1rem;
-            }
-
-            .btn {
-                width: 100%;
-            }
-        }
-    </style>
+    <link rel="stylesheet" href="{{ 'assets/landing.css' | relative_url }}">
 
      
 </head>
 <body>
+    <div class="lang-switcher-index">
+        {% include language-switcher.html variant="dropdown" %}
+    </div>
+
     <div class="container">
         <h1>Kristýna Kramer</h1>
         
@@ -128,8 +23,8 @@
         
         <p class="intro">
             Hi, my name is Kristýna Kramer (née Zemková). I am a former research <b>mathematician</b> and a junior <b>data analyst</b> with an aspiration to become a data scientist. 
-            I am searching for a job in a commuting distance from Milan (Italy) or for a remote job. 
-            I am fluent in English and German; my Italian is on intermediate level, and I am working on improving it.
+            I am searching for a job within commuting distance of Milan (Italy) or for a remote job. 
+            I am fluent in English and German; my Italian is at an intermediate level, and I am working on improving it.
         </p>
         
         <h2>What would you like to see?</h2>
@@ -145,5 +40,20 @@
     <footer>
         Last updated: {{ site.time | date: "%B %-d, %Y" }}
     </footer>
+    <script src="{{ 'assets/lang-switcher.js' | relative_url }}"></script>
+    <script>
+    window.SITE_I18N = {
+        baseurl: {{ site.baseurl | jsonify }},
+        pageLang: {{ current_lang | jsonify }},
+        adaptive: {% if is_adaptive %}true{% else %}false{% endif %},
+        nav: {{ site.data.nav | jsonify }},
+        translated: {{ site.data.translated | jsonify }},
+        languages: {{ site.data.languages | jsonify }}
+    };
+    </script>
+    <script src="{{ 'assets/lang-pref.js' | relative_url }}"></script>
+    <!-- Visitors counter -->
+    <script data-goatcounter="https://zemkkr.goatcounter.com/count"
+        async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>
