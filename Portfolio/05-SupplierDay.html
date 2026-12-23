@@ -1,0 +1,74 @@
+---
+layout: default
+title: "Data | Portfolio"
+---
+
+<h2>ESG supplier risk</h2>
+
+
+
+<div class="article-content">
+    <p>
+        The idea for this project comes from a job listing I came across and which caught my eye because of its sustainability context. The simulated dataset was created by Claude based on the job description. 
+    </p>
+
+    <p>
+        The goal of the project was to create a metric based on which the suppliers can be ranked by priority for being invited to a fictional Supplier Day. 
+    </p>
+
+    <hr>
+
+    <br>
+
+    <h3>Static preview of the dashboard</h3>
+        
+        <figure>
+            <a href="05-Data/Dashboard.pdf" target="_blank"> 
+                <img src="05-Data/Dashboard.svg" alt="Static preview of the dashboard" width="735">
+            </a>
+            <figcaption>Preview of the dashboard. Click to enlarge (it opens as a pdf in a new tab).</figcaption>
+        </figure>
+    
+    <br>
+
+    <h3>Download the dynamic dashboard</h3>
+    <p>
+        <img src="05-Data/Excel_logo.svg" width="20"> <a href="05-Data/DynamicDashboard.xlsx">Dynamic dashboard in MS Excel</a>
+        <br>
+        Requires Microsoft 365 (dynamic array functions).
+    </p>
+
+
+    <br>
+    <h3>Findings and chosen metric</h3>
+    <p>
+        The main finding was that only 33% of the suppliers have a valid ESG status – meaning that the assessment is available and not too old (not older than 01.01.2025). The numbers are not better if we look at the annual spend: 68% of it is with suppliers with invalid ESG status. Furthermore, 16 of the 65 valid statuses have low score (below 45). That drives the first part of the metric: we want to invite the suppliers with low score or invalid ESG status to engage them, explain our expectations to them, and agree on the next steps. 
+    </p>
+
+    <p>
+        Since 135 of the 200 suppliers lack a valid assessment, inviting all of them is unrealistic. Therefore, I chose to prioritize the high-spend suppliers (at least €200,000 annually) and suppliers from high or medium risk countries. This allowed me to divide the suppliers into four priority groups (see the dashboard for the precise definitions of the groups). I ordered the suppliers primarily by the priority group and secondarily by the annual spend value.
+    </p>
+
+    <p>
+        The number of invitations was chosen arbitrarily. I expect it to be adjusted based on the venue capacity and the size of the team engaging with the suppliers. Similarly, the country risk levels and thresholds are my own assumptions and can be changed in the dashboard.
+    </p>
+
+
+    <br>
+    <h3>Tools used</h3>
+    <p>
+        With the exception of the chart, everything in the dashboard is created through Excel formulas. Some of the formulas leverage new Excel features such as XLOOKUP and dynamic arrays, so the dashboard works properly only in recent Excel versions (tested in Excel 365).
+    </p>
+
+    <p> 
+        The choice of using formulas in place of pivot tables was made because of them being more user-friendly in combination with dynamic features (pivot tables do not update automatically after changing source values).
+    </p>
+
+    <br>
+    <h3>Possible extensions</h3>
+    <p>
+        The current analysis does not use the information whether a given supplier is registered on the Supplier Relationship Management platform. It would be interesting to see whether registered suppliers are more likely to have valid ESG status. Furthermore, a country-based analysis could provide additional insights.
+    </p>
+
+
+</div>
